@@ -31,3 +31,9 @@
 !/pip/tideglass-pip-watch.timer
 !/pip/test.py
 !/pip/install.sh
+!/assets/radio.png
+!/radio/
+!/radio/receiver.c
+!/radio/tideglass-radio.service
+!/radio/test.c
+!/src/radio.h

@@ -1,0 +1,20 @@
+[Unit]
+Description=Tideglass local broadcast energy meter
+After=dev-swradio0.device
+[Service]
+DynamicUser=yes
+SupplementaryGroups=video
+RuntimeDirectory=tideglass-radio
+ExecStart=/opt/tideglass/radio
+DevicePolicy=closed
+DeviceAllow=/dev/swradio0 rw
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+PrivateNetwork=yes
+LimitCORE=0
+Nice=15
+Restart=on-failure
+RestartSec=30
+[Install]
+WantedBy=multi-user.target

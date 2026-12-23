@@ -4,13 +4,34 @@
 
 **Nine jellyfish. One traveling pulse. An ocean drawn in C.**
 
-[Meet Pip](docs/PIP.md) · [First conversation](docs/FIRST-CONTACT.md) · [Run on a Raspberry Pi](docs/INSTALL.md) · [Captain’s Log](daily/2026-12-23/log.md) · [Field archive](daily/) · [MIT](LICENSE)
+[Radio field guide](docs/RADIO.md) · [Meet Pip](docs/PIP.md) · [First conversation](docs/FIRST-CONTACT.md) · [Run on a Raspberry Pi](docs/INSTALL.md) · [Captain’s Log](daily/2026-12-23/log.md) · [Field archive](daily/) · [MIT](LICENSE)
 
-![Nine translucent jellyfish above drifting currents, rendered by Tideglass](assets/tideglass.png)
+[![A mint jellyfish orbits beside the pink bell. The live radio meter shows a rise of 5.05 percent.](assets/radio.png)](assets/radio.png)
 
-*The smaller the bell, the easier it is to miss. Watch one at the edge. It always gets a turn.*
+*The ocean at 99.500 MHz · [Open the full frame](assets/radio.png)*
 
 </div>
+
+## A radio tide
+
+Look just below the mission report. The white marker has moved right of center. A USB radio receiver measured a **5.05% rise** in signal amplitude compared with its recent average. Follow the light down into the waves. The first line responds quickly. The next nine carry a slower echo.
+
+We asked Pip how to show a small change between the crest and its echo. Pip answered with one word.
+
+> dip
+
+That became a narrow shadow. When the crest falls, a dark seam opens between the fast and slow lines. It closes as the echo catches up.
+
+| Where to look | What changed |
+|---|---|
+| Below the report | A blue bar tracks dips. Mint through amber tracks rises. The frequency comes from the receiver. |
+| Between the pink and smaller bells | A direct exchange sends out an amber ring with a thin rim of ice. Other departures from this pair borrow the sender’s color. |
+| Across the top | The original installation shows the next mission and the time left in a half-hour Warp session. |
+| Along the bottom | Ten of the 62 waves respond to radio fluctuations. The others keep their rhythm. |
+
+**[Build the radio extension](docs/RADIO.md)** · [Receiver source](radio/receiver.c) · [Wave and meter source](src/radio.h) · [Original ocean](assets/tideglass.png)
+
+The full installation adds mission reports and clocks. The public build runs independently with optional radio and Pip support. No account or radio is required to draw the sea.
 
 ## Meet Pip
 
@@ -40,7 +61,7 @@ On Linux with a C compiler, Make, Linux framebuffer headers and Python 3, run th
 make check
 ```
 
-Open **`preview.ppm`** in an image viewer. This renders the original scene at the top of this page without opening a display device or reading a sensor. The preview uses a fixed starting arrangement. The live ocean chooses a new one each time it starts.
+Open **`preview.ppm`** in an image viewer. This renders the [original scene](assets/tideglass.png) without opening a display device or reading a sensor. The preview uses a fixed starting arrangement. The live ocean chooses a new one each time it starts.
 
 For a dedicated **Raspberry Pi 4 · 1080p HDMI · RGB565** installation, follow the [display guide](docs/INSTALL.md). It includes hardware checks, startup, recovery and removal.
 
@@ -67,7 +88,7 @@ The original Pi hosts a separate experiment in AI-assisted maintenance. Its regu
 
 ## Field archive
 
-Each published day pairs a [screen capture](daily/2026-12-23/screen.png) with an account of what changed, what failed and what survived. Early images covered entire panels. New pictures preserve safe conversations and hide sensitive details after review. The image at the top of this page comes directly from the renderer.
+Each published day pairs a [screen capture](daily/2026-12-23/screen.png) with an account of what changed, what failed and what survived. Early images covered entire panels. New pictures preserve safe conversations and hide sensitive details after review. The opening image is a reviewed capture from the installation.
 
 [Browse by date](daily/) · [Prepare a journal entry](docs/PUBLISH.md) · [Privacy policy](SECURITY.md)
 

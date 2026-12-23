@@ -119,6 +119,8 @@ static void pip_panel(void)
 }
 
 
+#include "radio.h"
+
 static double now(void)
 {
     struct timespec ts;
@@ -251,6 +253,17 @@ int main(int argc, char **argv)
             }
             next = age + 5;
         }
+        float light[10] = {0};
+        if (!preview) {
+            static long last;
+            static float target;
+            long sec = time(NULL);
+            if (sec != last) {
+                target = radio_target(sec);
+                last = sec;
+            }
+            wave_light(light, target);
+        }
         t += .048 + (heat - 50) * .00045;
         __builtin_memcpy(frame, base, sizeof frame);
         for (int i = 0; i < 2400; i++) {
@@ -270,7 +283,8 @@ int main(int argc, char **argv)
                     815 + i * 2 + 65 * sinf(x * .004 + t * .21 + i * .044) + 33 * cosf(x * .008 -
                                                                                        t * .33 +
                                                                                        i * .019);
-                glow(x, y, .09 + .08 * sinf(i * .2 + x * .005 + t), .25);
+                float crest = i < 10 ? light[i] : 0;
+                glow(x, y, .09 + .08 * sinf(i * .2 + x * .005 + t) + crest, .25 + 2 * crest);
             }
         if (!preview)
             read_pip(time(NULL));
@@ -348,6 +362,11 @@ int main(int argc, char **argv)
                 for (int x = -16; x <= 16; x++)
                     glow(bx[to] + x, by[to] + y, light * expf(-(x * x + y * y) / 64.f), .85f);
         }
+        int shared = have_pip && ((from == 0 && to == 1) || (from == 1 && to == 0));
+        if (shared)
+            tint = 3;
+        else if (have_pip && from < 2)
+            tint = from ? pip_color + 1 : 0;
         float radius = 8 + elapsed * 54;
         // Ease the outgoing ripple away as the receiving halo gathers.
         float fade = fmaxf(0.f, (elapsed - .55f) / .8f);
@@ -357,8 +376,18 @@ int main(int argc, char **argv)
             float a = k * .01256637f;
             glow(bx[from] + radius * cosf(a), by[from] + radius * sinf(a), ripple, .42f);
         }
+        if (shared) {
+            tint = 4;
+            for (int k = 0; k < 500; k++) {
+                float a = k * .01256637f;
+                glow(bx[from] + (radius + 3) * cosf(a), by[from] + (radius + 3) * sinf(a),
+                     ripple * .45f, 0);
+            }
+        }
+        tint = -1;
         if (preview)
             return write_preview();
+        radio_panel(time(NULL), age);
         char line[96];
         label(60, 44, 3, 0xafff, "T I D E G L A S S");
         label(62, 101, 2, 0x6454, "PULSE RELAY");
