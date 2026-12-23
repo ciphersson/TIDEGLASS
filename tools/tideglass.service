@@ -1,0 +1,24 @@
+[Unit]
+Description=Tideglass living ocean
+After=getty.target
+[Service]
+DynamicUser=yes
+SupplementaryGroups=video
+WorkingDirectory=/opt/tideglass
+ExecStartPre=+/bin/sh -c "until test -c /dev/fb0; do sleep 1; done"
+ExecStartPre=+/usr/bin/chvt 8
+ExecStart=/opt/tideglass/sea
+ExecStopPost=+/bin/sh -c 'if grep -qx tty8 /sys/class/tty/tty0/active; then printf "\\033c" >/dev/tty8; /usr/bin/chvt 1; fi'
+Restart=on-failure
+RestartSec=10
+ProtectHome=yes
+ProtectSystem=strict
+NoNewPrivileges=yes
+PrivateNetwork=yes
+DevicePolicy=closed
+DeviceAllow=/dev/fb0 rw
+DeviceAllow=/dev/tty0 rw
+DeviceAllow=/dev/tty8 rw
+Nice=10
+[Install]
+WantedBy=multi-user.target
