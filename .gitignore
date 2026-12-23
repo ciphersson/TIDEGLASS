@@ -23,3 +23,11 @@
 !/.github/
 !/.github/workflows/
 !/.github/workflows/build.yml
+!/assets/pip.png
+!/pip/
+!/pip/talk
+!/pip/tideglass-pip.service
+!/pip/tideglass-pip-watch.service
+!/pip/tideglass-pip-watch.timer
+!/pip/test.py
+!/pip/install.sh

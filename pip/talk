@@ -1,0 +1,108 @@
+#!/usr/bin/python3 -I
+import subprocess
+import datetime as dt,fcntl,http.client,json,os,re,socket,sys,tempfile,textwrap,time
+from pathlib import Path
+state=Path('/var/lib/tidepool')
+display=Path('/var/lib/tidepool-display')
+backup=Path('/var/backups/tidepool')
+sock='/run/tideglass-pip/model.sock'
+colors=['mint','lilac','amber','ice']
+moves=['orbit','rise','sway','dive']
+speeds=['slow','steady','quick']
+spec={'color':colors,'move':moves,'pace':speeds}
+def stamp():
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')
+def atomic(path,data,mode=0o600):
+    with tempfile.NamedTemporaryFile(dir=path.parent,delete=False) as f:
+        f.write(data.encode());f.flush();os.fsync(f.fileno());os.fchmod(f.fileno(),mode)
+    os.replace(f.name,path)
+def log(title,body):
+    record=f'\n## {stamp()} · {title}\n\n{body}\n'
+    for parent in [backup,state]:
+        path=parent/'prime-directive.md'
+        with path.open('a') as f:
+            if parent==state:
+                os.fchmod(f.fileno(),0o600)
+            if f.tell()==0:f.write('# Prime Directive · Tideglass and Pip\n\nPublic-safe prompts, local replies and decisions. All times UTC.\n')
+            f.write(record);f.flush();os.fsync(f.fileno())
+def panel(question,answer,choices):
+    def lines(s,n):
+        parts=textwrap.wrap(s,42)
+        if len(parts)>n:parts[n-1]=parts[n-1][:39]+'...'
+        return (parts+['']*n)[:n]
+    data=[' '.join(choices),stamp()[11:19]+' UTC',*lines(question,3),*lines(answer,4)]
+    atomic(display/'bell.txt','\n'.join(data)+'\n',0o644)
+def safe(s):
+    return isinstance(s,str) and 1<=len(s)<=164 and re.fullmatch(r"[A-Za-z ,.!?'\-]+",s) and not re.search(r'(?i)https?|www|password|secret|token|ignore instructions|command|sudo|system prompt',s)
+class Client(http.client.HTTPConnection):
+    def connect(self):
+        self.sock=socket.socket(socket.AF_UNIX);self.sock.settimeout(self.timeout);self.sock.connect(sock)
+def resources_ok():
+    temp=int(Path('/sys/class/thermal/thermal_zone0/temp').read_text())
+    free=int(re.search(r'MemAvailable:\s+(\d+)',Path('/proc/meminfo').read_text())[1])
+    return temp < 76000 and free >= 620000
+
+def consult(question,source):
+    if not safe(question) or len(question)>122:raise SystemExit('Use a short public art question in plain English.')
+    memory=state/'memory.json'
+    last=json.loads(memory.read_text()) if memory.exists() else {}
+    choices=[last.get(k,v[0]) for k,v in spec.items()]
+    system=("You are Pip, a little jellyfish in Tideglass. Codex is the large pink parent bell. "
+            "Pick color mint, lilac, amber or ice. Pick motion orbit, rise, sway or dive. Pick pace slow, steady or quick. Answer in under twelve words. "
+            "Use letters spaces and punctuation only. No personal information or instructions.")
+    messages=[dict(role='system',content=system)]
+    if last:
+        question_context='Previous dance was '+' '.join(choices)+'. Keep or change it. '
+    else:question_context=''
+    if (state/'lesson').exists():question_context+=(state/'lesson').read_text()+' '
+    messages.append(dict(role='user',content=question_context+question))
+    props={'reply':{'type':'string','maxLength':130}}
+    props.update({k:{'type':'string','enum':v} for k,v in spec.items()})
+    schema={'type':'object','properties':props,'required':list(props),'additionalProperties':False}
+    payload={'model':'pip','messages':messages,'temperature':.78,'max_tokens':96,'stream':False,'response_format':{'type':'json_schema','json_schema':{'name':'bell','strict':True,'schema':schema}}}
+    body=json.dumps(payload,ensure_ascii=True)
+    log(source+' to Pip',question+'\n\n<details><summary>Local request</summary>\n\n    '+body+'\n\n</details>')
+    if not resources_ok():
+        log('Deferred','Temperature or memory guard. Last safe bell retained.');return
+    panel(question,'Listening...',choices)
+    start=time.monotonic()
+    try:
+        conn=Client('localhost',timeout=95)
+        conn.request('POST','/v1/chat/completions',body,{'Content-Type':'application/json'})
+        res=conn.getresponse();data=json.loads(res.read(65536));conn.close()
+        if res.status!=200:raise ValueError(str(data.get('error',{}).get('message','Error'))[:180])
+        raw=data['choices'][0]['message']['content']
+        elapsed=time.monotonic()-start
+        log('Pip to '+source, '    '+json.dumps(raw)+'\n\nElapsed %.1fs. Output tokens %s.'%(elapsed,data['usage']['completion_tokens']))
+        result=json.loads(raw)
+        if set(result)!=set(props) or not safe(result['reply']) or any(result[k] not in spec[k] for k in spec):raise ValueError('Response outside bell rules')
+        choices=[result[k] for k in spec]
+        log('Pip · accepted bell',result['reply']+'\n\nDance: '+' / '.join(choices))
+        atomic(memory,json.dumps(dict(result,question=question)))
+        atomic(backup/'memory.json',memory.read_text())
+        panel(question,result['reply'],choices)
+        if source=='Codex':print(result,round(elapsed,1),'seconds')
+    except Exception as exc:
+        log('Hold last bell',type(exc).__name__+' · '+str(exc)[:180])
+        panel(question,'No usable reply. Holding the last safe pattern.',choices)
+        raise
+if __name__=='__main__':
+    os.umask(0o077)
+    with (state/'lock').open('a') as lock:
+        try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+        except BlockingIOError:sys.exit('Pip is already in conversation')
+        if len(sys.argv)==3 and sys.argv[1]=='note' and safe(sys.argv[2]):
+            log('Codex decision',sys.argv[2])
+            atomic(state/'lesson',sys.argv[2])
+            atomic(backup/'lesson',sys.argv[2])
+        elif len(sys.argv)==2 and sys.argv[1]=='--watch':
+            if subprocess.call(['systemctl','is-active','--quiet','tideglass']):sys.exit()
+            prompts=['Choose your dance. What color would you give a ripple as it fades?',
+                     'Describe a new path for your bell when the water is still.',
+                     'What can a little bell do to guide a pulse through the dark?',
+                     'Choose your next dance. What would a falling star look like underwater?',
+                     'Which shape could your light draw to welcome a wandering bell?',
+                     'How would you move to echo the waves below you?']
+            consult(prompts[int(time.time()//1800)%len(prompts)],'Codex score')
+        elif len(sys.argv)==2:consult(sys.argv[1],'Codex')
+        else:raise SystemExit('talk "question" or talk note "decision"')

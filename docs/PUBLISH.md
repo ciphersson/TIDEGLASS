@@ -2,6 +2,10 @@
 
 The optional exporter prepares one picture and one story per date. The renderer alone does not generate the journal. These instructions assume an existing set of source files on a trusted machine.
 
+## Screens with Pip
+
+The original installation uses a separate, layout-specific review process. It keeps safe dialogue visible and covers sensitive lines. This repository’s generic helper uses fixed masks. It cannot certify arbitrary screenshots. Review both panels, captions, alerts and any text near the bells before sharing. Only publish deliberately selected display dialogue. Never commit the raw local transcript.
+
 ## Prepare the originals outside Git
 
 Pass a directory with two subdirectories to `--source`. Keep it outside the checkout. The directory names match the original installation.

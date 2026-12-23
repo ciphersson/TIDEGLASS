@@ -47,6 +47,10 @@ sudo chvt 1
 
 To restore it run `sudo systemctl enable --now /opt/tideglass/tideglass.service`.
 
+## Add Pip
+
+After testing the display, follow the [Pip guide](PIP.md) for the optional local model, dedicated bells, dialogue panel and timer. No Codex account is required.
+
 ## Optional Codex development
 
 The sea runs without an AI account. To try code changes on a development computer with Node.js and npm, follow the [Codex CLI guide](https://developers.openai.com/codex/cli/), then run as an ordinary user.

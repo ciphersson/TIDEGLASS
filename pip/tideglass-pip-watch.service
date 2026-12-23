@@ -1,0 +1,16 @@
+[Unit]
+Description=Give Pip a turn to choreograph its bell
+After=tideglass-pip.service tideglass.service
+Requisite=tideglass-pip.service tideglass.service
+[Service]
+Type=oneshot
+ExecStart=/opt/tidepool/talk --watch
+TimeoutStartSec=115
+NoNewPrivileges=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+ProtectHome=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/tidepool /var/lib/tidepool-display /var/backups/tidepool
+UMask=0077

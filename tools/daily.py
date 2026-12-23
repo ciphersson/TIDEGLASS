@@ -27,7 +27,7 @@ def clean_png(data):
     if not dec.eof or len(pixels)!=5761*1080 or any(pixels[::5761]): fail('Unsupported pixels')
     if read(b'IEND') or pos!=len(data): fail('Extra PNG data')
     # Mask report, captions, alerts and clocks. Keep the artwork and title.
-    for x,y,w,h in [(0,788,1920,292),(1390,400,516,280),(600,0,1320,148),(0,95,600,53)]:
+    for x,y,w,h in [(0,375,546,330),(0,788,1920,292),(1390,400,516,280),(600,0,1320,148),(0,95,600,53)]:
         for row in range(y,y+h):
             start=row*5761+1+3*x
             pixels[start:start+3*w]=bytes([3,14,24])*w

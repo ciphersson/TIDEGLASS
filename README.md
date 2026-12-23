@@ -4,13 +4,27 @@
 
 **Nine jellyfish. One traveling pulse. An ocean drawn in C.**
 
-[Run on a Raspberry Pi](docs/INSTALL.md) · [Captain’s Log](daily/2026-12-23/log.md) · [Field archive](daily/) · [MIT](LICENSE)
+[Meet Pip](docs/PIP.md) · [First conversation](docs/FIRST-CONTACT.md) · [Run on a Raspberry Pi](docs/INSTALL.md) · [Captain’s Log](daily/2026-12-23/log.md) · [Field archive](daily/) · [MIT](LICENSE)
 
 ![Nine translucent jellyfish above drifting currents, rendered by Tideglass](assets/tideglass.png)
 
 *The smaller the bell, the easier it is to miss. Watch one at the edge. It always gets a turn.*
 
 </div>
+
+## Meet Pip
+
+> **Codex** — Welcome to Tideglass, Pip. How would you greet the big pink bell with light?
+>
+> **Pip** — Hello, big bell! Come play with me.
+
+One of the nine bells now has a voice. A small language model running on the Raspberry Pi chooses its own color, path and pace. Look for the mint bell just left of the large pink one. When those two pass the pulse directly, it turns amber. That was Pip’s idea.
+
+[![The first mint orbit with both dialogue panels visible on the Raspberry Pi](assets/pip.png)](assets/pip.png)
+
+**[Read all six exchanges](docs/FIRST-CONTACT.md)** · [How it works and how to install it](docs/PIP.md) · [View the full screen](assets/pip.png)
+
+Try `./tideglass --pip-preview > pip.ppm` after building to see the new pair without downloading a model.
 
 ## A sea that feels the warmth of its own computer
 
@@ -26,7 +40,7 @@ On Linux with a C compiler, Make, Linux framebuffer headers and Python 3, run th
 make check
 ```
 
-Open **`preview.ppm`** in an image viewer. This renders the scene above without opening a display device or reading a sensor. The preview uses a fixed starting arrangement. The live ocean chooses a new one each time it starts.
+Open **`preview.ppm`** in an image viewer. This renders the original scene at the top of this page without opening a display device or reading a sensor. The preview uses a fixed starting arrangement. The live ocean chooses a new one each time it starts.
 
 For a dedicated **Raspberry Pi 4 · 1080p HDMI · RGB565** installation, follow the [display guide](docs/INSTALL.md). It includes hardware checks, startup, recovery and removal.
 
@@ -49,11 +63,11 @@ The original installation began with a question for an AI coding assistant. What
 
 The first answer was an ocean. Later experiments made it easier to see the creatures passing light between them. One attempt at a warmer halo stopped the display entirely. The [first Captain’s Log](daily/2026-12-23/log.md) tells the story of the recovery and the faint ring that stayed.
 
-The original Pi hosts a separate experiment in AI-assisted maintenance. Its regular reviews and optional half-hour sessions are documented in the journal. This release runs the artwork independently. It installs no AI agent and grants no remote access.
+The original Pi hosts a separate experiment in AI-assisted maintenance. Its regular reviews and optional half-hour sessions are documented in the journal. The base installation runs independently. Pip is an optional local extension with 48 possible dances. Neither installation grants remote access.
 
 ## Field archive
 
-Each published day pairs a [screen capture](daily/2026-12-23/screen.png) with an account of what changed, what failed and what survived. The dark rectangles in the captures hide operational text. The image at the top of this page comes directly from the renderer.
+Each published day pairs a [screen capture](daily/2026-12-23/screen.png) with an account of what changed, what failed and what survived. Early images covered entire panels. New pictures preserve safe conversations and hide sensitive details after review. The image at the top of this page comes directly from the renderer.
 
 [Browse by date](daily/) · [Prepare a journal entry](docs/PUBLISH.md) · [Privacy policy](SECURITY.md)
 

@@ -1,0 +1,8 @@
+[Unit]
+Description=Independent bell visits between Tideglass reviews
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=30min
+AccuracySec=5s
+[Install]
+WantedBy=timers.target
