@@ -51,7 +51,8 @@ static int active(void)
     char buf[32] = { 0 };
     FILE *f = fopen("/sys/class/tty/tty0/active", "r");
     if (f) {
-        fscanf(f, "%31s", buf);
+        if (fscanf(f, "%31s", buf) != 1)
+            buf[0] = 0;
         fclose(f);
     }
     return !__builtin_strcmp(buf, "tty8");
