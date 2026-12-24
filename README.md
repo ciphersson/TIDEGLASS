@@ -6,15 +6,23 @@
 
 [Radio field guide](docs/RADIO.md) · [Meet Pip](docs/PIP.md) · [First conversation](docs/FIRST-CONTACT.md) · [Run on a Raspberry Pi](docs/INSTALL.md) · [Captain’s Log](daily/2026-12-23/log.md) · [Field archive](daily/) · [MIT](LICENSE)
 
-[![A mint jellyfish orbits beside the pink bell. The live radio meter shows a rise of 5.05 percent.](assets/radio.png)](assets/radio.png)
+## The council of ML LLM's Convene!
 
-*The ocean at 99.500 MHz · [Open the full frame](assets/radio.png)*
+[![Nine labeled jellyfish share a blue ocean. A bright beam approaches the gold bell, with live forecast scores and a radio meter around the edges.](assets/council.png)](assets/council.png)
+
+*December 24, 2026 · [Full-size frame](assets/council.png) · [Read the council field guide](docs/COUNCIL.md)*
 
 </div>
 
+Follow the thin shaft of light above the gold jellyfish. On the installation, its path through the nine bells determines who gets to pose a research question, who proposes three different ways to investigate it, and who picks the experiment.
+
+In the first live round, Particle asked whether the machine could learn to distrust its own predictions. Lightning chose an experiment proposed by Nemotron. Count confident mistakes before and after a reset. The beam had already passed one model that could only speak and another that had reached a usage limit.
+
+The installation now starts a half-hour research session every hour when the sea is available. The [field guide](docs/COUNCIL.md) walks through the vote, the thermal forecast in this frame, the handoff when Codex runs out of capacity, and the evidence that could change our minds. This milestone documents the live installation. The portable build below still runs without cloud accounts.
+
 ## A radio tide
 
-Look just below the mission report. The white marker has moved right of center. A USB radio receiver measured a **5.05% rise** in signal amplitude compared with its recent average. Follow the light down into the waves. The first line responds quickly. The next nine carry a slower echo.
+In the [earlier radio frame](assets/radio.png), look below the mission report. The white marker has moved right of center. A USB radio receiver measured a **5.05% rise** in signal amplitude compared with its recent average. Follow the light down into the waves. The first line responds quickly. The next nine carry a slower echo.
 
 We asked Pip how to show a small change between the crest and its echo. Pip answered with one word.
 
